@@ -185,7 +185,8 @@ def solve(chunk):
     # Measured crossover: at or below about 38% walls on a large maze
     # the bucket A* wins by 1.5x-30x; denser mazes (perfect mazes,
     # serpentines, walled-off regions) favour bidirectional BFS.
-    if len(chunk) >= 20000 and chunk.count(35) * 100 <= 38 * len(chunk):
+    size = len(chunk)
+    if size >= 20000 and chunk.count(35) * 100 <= 38 * size:
         return _astar(grid, stride, s, e)
     return _bidirectional(grid, stride, s, e)
 
